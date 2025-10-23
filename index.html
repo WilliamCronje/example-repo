@@ -1,0 +1,793 @@
+<!DOCTYPE html> 
+<html> 
+  <head> 
+    <title>Grid Example</title> 
+    <style> 
+        /* Decided to keep styles in same doc instead of external style sheet */
+        /* Media query for small screen display. Displays elements as a long list. If there was enough time, I could have used a display flex to make this look better */
+        @media(max-width:768px){
+            #periodic_table{
+
+                .atomic_number{
+                    font-size: 1em;
+                    margin-left: 1em;
+                }
+                .abbreviation{
+                    font-size: 1.5em;
+                    text-align: left;
+                }
+                .full_name{
+                    font-size: 1em;
+                    text-align: left;
+                }
+            }
+        }
+        /* Media query for larger screens. Hides the full name of the element, but reveals when it is hovered over*/
+        @media(min-width:768px){
+        
+            #periodic_table{
+                display: grid;
+                grid-template-columns: repeat(18, 1fr);
+                gap: 0;
+                column-gap: 0.1vw;
+                row-gap: 0.1vw;
+                margin: 0;
+                padding: 0;
+                max-width: 100vw;
+                width: 100%;
+                font-family: Arial, Helvetica, sans-serif;
+                
+            }
+            .element{
+                box-sizing: border-box;
+                border: 0.01vw inset lightslategray;
+                width: 100%;
+                height: 100%;
+                
+                
+            }
+            .atomic_number{
+                font-size: 1vw;
+                margin-left: 1vw;
+            }
+            .abbreviation{
+                font-size: 1.2vw;
+                text-align: center;
+            }
+            .element .full_name {
+                opacity: 0;
+                transition: opacity 0.3s ease-in-out;
+                height: 0;
+                overflow: hidden;
+                font-size: 0.8vw;
+                text-align: center;
+            }
+            .element:hover .full_name {
+                opacity: 1;
+                height: auto;
+                font-size: 0.8vw;
+                text-align: center;
+            }
+    }
+    </style> 
+  </head> 
+  <body> 
+    <!--Disclosure: I used chatgpt to bulk-generate and format the divs to avoid tedious copy-pasting-->
+    <!--Used styling in the HTML below to make it easier to set where each element should go in the grid to avoid creating a lot of elements in the styles section-->
+    <section id="periodic_table">
+        
+        <!--Row 1 of the table-->
+        <div class="element" style="grid-column: 1 / 2; grid-row: 1;">
+            <p class="atomic_number">1</p>
+            <p class="abbreviation">H</p>
+            <p class="full_name">Hydrogen</p>
+        </div>
+        <div class="element" style="grid-column: 18 / 19; grid-row: 1;">
+            <p class="atomic_number">2</p>
+            <p class="abbreviation">He</p>
+            <p class="full_name">Helium</p>
+        </div>
+        <!--Row 2 of the table-->
+        <div class="element" style="grid-column: 1 / 2; grid-row: 2;">
+            <p class="atomic_number">3</p>
+            <p class="abbreviation">Li</p>
+            <p class="full_name">Lithium</p>
+          </div>
+        
+          <div class="element" style="grid-column: 2 / 3; grid-row: 2;">
+            <p class="atomic_number">4</p>
+            <p class="abbreviation">Be</p>
+            <p class="full_name">Beryllium</p>
+          </div>
+        
+          <div class="element" style="grid-column: 13 / 14; grid-row: 2;">
+            <p class="atomic_number">5</p>
+            <p class="abbreviation">B</p>
+            <p class="full_name">Boron</p>
+          </div>
+        
+          <div class="element" style="grid-column: 14 / 15; grid-row: 2;">
+            <p class="atomic_number">6</p>
+            <p class="abbreviation">C</p>
+            <p class="full_name">Carbon</p>
+          </div>
+        
+          <div class="element" style="grid-column: 15 / 16; grid-row: 2;">
+            <p class="atomic_number">7</p>
+            <p class="abbreviation">N</p>
+            <p class="full_name">Nitrogen</p>
+          </div>
+        
+          <div class="element" style="grid-column: 16 / 17; grid-row: 2;">
+            <p class="atomic_number">8</p>
+            <p class="abbreviation">O</p>
+            <p class="full_name">Oxygen</p>
+          </div>
+        
+          <div class="element" style="grid-column: 17 / 18; grid-row: 2;">
+            <p class="atomic_number">9</p>
+            <p class="abbreviation">F</p>
+            <p class="full_name">Fluorine</p>
+          </div>
+        
+          <div class="element" style="grid-column: 18 / 19; grid-row: 2;">
+            <p class="atomic_number">10</p>
+            <p class="abbreviation">Ne</p>
+            <p class="full_name">Neon</p>
+          </div>
+        
+          <!--Row 3 of the table-->
+          <div class="element" style="grid-column: 1 / 2; grid-row: 3;">
+            <p class="atomic_number">11</p>
+            <p class="abbreviation">Na</p>
+            <p class="full_name">Sodium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 2 / 3; grid-row: 3;">
+            <p class="atomic_number">12</p>
+            <p class="abbreviation">Mg</p>
+            <p class="full_name">Magnesium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 13 / 14; grid-row: 3;">
+            <p class="atomic_number">13</p>
+            <p class="abbreviation">Al</p>
+            <p class="full_name">Aluminium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 14 / 15; grid-row: 3;">
+            <p class="atomic_number">14</p>
+            <p class="abbreviation">Si</p>
+            <p class="full_name">Silicon</p>
+          </div>
+          
+          <div class="element" style="grid-column: 15 / 16; grid-row: 3;">
+            <p class="atomic_number">15</p>
+            <p class="abbreviation">P</p>
+            <p class="full_name">Phosphorus</p>
+          </div>
+          
+          <div class="element" style="grid-column: 16 / 17; grid-row: 3;">
+            <p class="atomic_number">16</p>
+            <p class="abbreviation">S</p>
+            <p class="full_name">Sulfur</p>
+          </div>
+          
+          <div class="element" style="grid-column: 17 / 18; grid-row: 3;">
+            <p class="atomic_number">17</p>
+            <p class="abbreviation">Cl</p>
+            <p class="full_name">Chlorine</p>
+          </div>
+          
+          <div class="element" style="grid-column: 18 / 19; grid-row: 3;">
+            <p class="atomic_number">18</p>
+            <p class="abbreviation">Ar</p>
+            <p class="full_name">Argon</p>
+          </div>
+          <!--Row 4 of the table-->
+          <div class="element" style="grid-column: 1 / 2; grid-row: 4;">
+            <p class="atomic_number">19</p>
+            <p class="abbreviation">K</p>
+            <p class="full_name">Potassium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 2 / 3; grid-row: 4;">
+            <p class="atomic_number">20</p>
+            <p class="abbreviation">Ca</p>
+            <p class="full_name">Calcium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 3 / 4; grid-row: 4;">
+            <p class="atomic_number">21</p>
+            <p class="abbreviation">Sc</p>
+            <p class="full_name">Scandium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 4 / 5; grid-row: 4;">
+            <p class="atomic_number">22</p>
+            <p class="abbreviation">Ti</p>
+            <p class="full_name">Titanium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 5 / 6; grid-row: 4;">
+            <p class="atomic_number">23</p>
+            <p class="abbreviation">V</p>
+            <p class="full_name">Vanadium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 6 / 7; grid-row: 4;">
+            <p class="atomic_number">24</p>
+            <p class="abbreviation">Cr</p>
+            <p class="full_name">Chromium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 7 / 8; grid-row: 4;">
+            <p class="atomic_number">25</p>
+            <p class="abbreviation">Mn</p>
+            <p class="full_name">Manganese</p>
+          </div>
+          
+          <div class="element" style="grid-column: 8 / 9; grid-row: 4;">
+            <p class="atomic_number">26</p>
+            <p class="abbreviation">Fe</p>
+            <p class="full_name">Iron</p>
+          </div>
+          
+          <div class="element" style="grid-column: 9 / 10; grid-row: 4;">
+            <p class="atomic_number">27</p>
+            <p class="abbreviation">Co</p>
+            <p class="full_name">Cobalt</p>
+          </div>
+          
+          <div class="element" style="grid-column: 10 / 11; grid-row: 4;">
+            <p class="atomic_number">28</p>
+            <p class="abbreviation">Ni</p>
+            <p class="full_name">Nickel</p>
+          </div>
+          
+          <div class="element" style="grid-column: 11 / 12; grid-row: 4;">
+            <p class="atomic_number">29</p>
+            <p class="abbreviation">Cu</p>
+            <p class="full_name">Copper</p>
+          </div>
+          
+          <div class="element" style="grid-column: 12 / 13; grid-row: 4;">
+            <p class="atomic_number">30</p>
+            <p class="abbreviation">Zn</p>
+            <p class="full_name">Zinc</p>
+          </div>
+          
+          <div class="element" style="grid-column: 13 / 14; grid-row: 4;">
+            <p class="atomic_number">31</p>
+            <p class="abbreviation">Ga</p>
+            <p class="full_name">Gallium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 14 / 15; grid-row: 4;">
+            <p class="atomic_number">32</p>
+            <p class="abbreviation">Ge</p>
+            <p class="full_name">Germanium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 15 / 16; grid-row: 4;">
+            <p class="atomic_number">33</p>
+            <p class="abbreviation">As</p>
+            <p class="full_name">Arsenic</p>
+          </div>
+          
+          <div class="element" style="grid-column: 16 / 17; grid-row: 4;">
+            <p class="atomic_number">34</p>
+            <p class="abbreviation">Se</p>
+            <p class="full_name">Selenium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 17 / 18; grid-row: 4;">
+            <p class="atomic_number">35</p>
+            <p class="abbreviation">Br</p>
+            <p class="full_name">Bromine</p>
+          </div>
+          
+          <div class="element" style="grid-column: 18 / 19; grid-row: 4;">
+            <p class="atomic_number">36</p>
+            <p class="abbreviation">Kr</p>
+            <p class="full_name">Krypton</p>
+          </div>
+          
+          <!--Row 5 of the table-->
+          <div class="element" style="grid-column: 1 / 2; grid-row: 5;">
+            <p class="atomic_number">37</p>
+            <p class="abbreviation">Rb</p>
+            <p class="full_name">Rubidium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 2 / 3; grid-row: 5;">
+            <p class="atomic_number">38</p>
+            <p class="abbreviation">Sr</p>
+            <p class="full_name">Strontium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 3 / 4; grid-row: 5;">
+            <p class="atomic_number">39</p>
+            <p class="abbreviation">Y</p>
+            <p class="full_name">Yttrium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 4 / 5; grid-row: 5;">
+            <p class="atomic_number">40</p>
+            <p class="abbreviation">Zr</p>
+            <p class="full_name">Zirconium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 5 / 6; grid-row: 5;">
+            <p class="atomic_number">41</p>
+            <p class="abbreviation">Nb</p>
+            <p class="full_name">Niobium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 6 / 7; grid-row: 5;">
+            <p class="atomic_number">42</p>
+            <p class="abbreviation">Mo</p>
+            <p class="full_name">Molybdenum</p>
+          </div>
+          
+          <div class="element" style="grid-column: 7 / 8; grid-row: 5;">
+            <p class="atomic_number">43</p>
+            <p class="abbreviation">Tc</p>
+            <p class="full_name">Technetium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 8 / 9; grid-row: 5;">
+            <p class="atomic_number">44</p>
+            <p class="abbreviation">Ru</p>
+            <p class="full_name">Ruthenium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 9 / 10; grid-row: 5;">
+            <p class="atomic_number">45</p>
+            <p class="abbreviation">Rh</p>
+            <p class="full_name">Rhodium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 10 / 11; grid-row: 5;">
+            <p class="atomic_number">46</p>
+            <p class="abbreviation">Pd</p>
+            <p class="full_name">Palladium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 11 / 12; grid-row: 5;">
+            <p class="atomic_number">47</p>
+            <p class="abbreviation">Ag</p>
+            <p class="full_name">Silver</p>
+          </div>
+          
+          <div class="element" style="grid-column: 12 / 13; grid-row: 5;">
+            <p class="atomic_number">48</p>
+            <p class="abbreviation">Cd</p>
+            <p class="full_name">Cadmium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 13 / 14; grid-row: 5;">
+            <p class="atomic_number">49</p>
+            <p class="abbreviation">In</p>
+            <p class="full_name">Indium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 14 / 15; grid-row: 5;">
+            <p class="atomic_number">50</p>
+            <p class="abbreviation">Sn</p>
+            <p class="full_name">Tin</p>
+          </div>
+          
+          <div class="element" style="grid-column: 15 / 16; grid-row: 5;">
+            <p class="atomic_number">51</p>
+            <p class="abbreviation">Sb</p>
+            <p class="full_name">Antimony</p>
+          </div>
+          
+          <div class="element" style="grid-column: 16 / 17; grid-row: 5;">
+            <p class="atomic_number">52</p>
+            <p class="abbreviation">Te</p>
+            <p class="full_name">Tellurium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 17 / 18; grid-row: 5;">
+            <p class="atomic_number">53</p>
+            <p class="abbreviation">I</p>
+            <p class="full_name">Iodine</p>
+          </div>
+          
+          <div class="element" style="grid-column: 18 / 19; grid-row: 5;">
+            <p class="atomic_number">54</p>
+            <p class="abbreviation">Xe</p>
+            <p class="full_name">Xenon</p>
+          </div>
+          <!--Row 6 of table-->
+          <div class="element" style="grid-column: 1 / 2; grid-row: 6;">
+            <p class="atomic_number">55</p>
+            <p class="abbreviation">Cs</p>
+            <p class="full_name">Cesium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 2 / 3; grid-row: 6;">
+            <p class="atomic_number">56</p>
+            <p class="abbreviation">Ba</p>
+            <p class="full_name">Barium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 4 / 5; grid-row: 6;">
+            <p class="atomic_number">72</p>
+            <p class="abbreviation">Hf</p>
+            <p class="full_name">Hafnium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 5 / 6; grid-row: 6;">
+            <p class="atomic_number">73</p>
+            <p class="abbreviation">Ta</p>
+            <p class="full_name">Tantalum</p>
+          </div>
+          
+          <div class="element" style="grid-column: 6 / 7; grid-row: 6;">
+            <p class="atomic_number">74</p>
+            <p class="abbreviation">W</p>
+            <p class="full_name">Tungsten</p>
+          </div>
+          
+          <div class="element" style="grid-column: 7 / 8; grid-row: 6;">
+            <p class="atomic_number">75</p>
+            <p class="abbreviation">Re</p>
+            <p class="full_name">Rhenium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 8 / 9; grid-row: 6;">
+            <p class="atomic_number">76</p>
+            <p class="abbreviation">Os</p>
+            <p class="full_name">Osmium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 9 / 10; grid-row: 6;">
+            <p class="atomic_number">77</p>
+            <p class="abbreviation">Ir</p>
+            <p class="full_name">Iridium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 10 / 11; grid-row: 6;">
+            <p class="atomic_number">78</p>
+            <p class="abbreviation">Pt</p>
+            <p class="full_name">Platinum</p>
+          </div>
+          
+          <div class="element" style="grid-column: 11 / 12; grid-row: 6;">
+            <p class="atomic_number">79</p>
+            <p class="abbreviation">Au</p>
+            <p class="full_name">Gold</p>
+          </div>
+          
+          <div class="element" style="grid-column: 12 / 13; grid-row: 6;">
+            <p class="atomic_number">80</p>
+            <p class="abbreviation">Hg</p>
+            <p class="full_name">Mercury</p>
+          </div>
+          
+          <div class="element" style="grid-column: 13 / 14; grid-row: 6;">
+            <p class="atomic_number">81</p>
+            <p class="abbreviation">Tl</p>
+            <p class="full_name">Thallium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 14 / 15; grid-row: 6;">
+            <p class="atomic_number">82</p>
+            <p class="abbreviation">Pb</p>
+            <p class="full_name">Lead</p>
+          </div>
+          
+          <div class="element" style="grid-column: 15 / 16; grid-row: 6;">
+            <p class="atomic_number">83</p>
+            <p class="abbreviation">Bi</p>
+            <p class="full_name">Bismuth</p>
+          </div>
+          
+          <div class="element" style="grid-column: 16 / 17; grid-row: 6;">
+            <p class="atomic_number">84</p>
+            <p class="abbreviation">Po</p>
+            <p class="full_name">Polonium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 17 / 18; grid-row: 6;">
+            <p class="atomic_number">85</p>
+            <p class="abbreviation">At</p>
+            <p class="full_name">Astatine</p>
+          </div>
+          
+          <div class="element" style="grid-column: 18 / 19; grid-row: 6;">
+            <p class="atomic_number">86</p>
+            <p class="abbreviation">Rn</p>
+            <p class="full_name">Radon</p>
+          </div>
+          <!--Row 7 of table -->
+          <div class="element" style="grid-column: 1 / 2; grid-row: 7;">
+            <p class="atomic_number">87</p>
+            <p class="abbreviation">Fr</p>
+            <p class="full_name">Francium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 2 / 3; grid-row: 7;">
+            <p class="atomic_number">88</p>
+            <p class="abbreviation">Ra</p>
+            <p class="full_name">Radium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 4 / 5; grid-row: 7;">
+            <p class="atomic_number">104</p>
+            <p class="abbreviation">Rf</p>
+            <p class="full_name">Rutherfordium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 5 / 6; grid-row: 7;">
+            <p class="atomic_number">105</p>
+            <p class="abbreviation">Db</p>
+            <p class="full_name">Dubnium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 6 / 7; grid-row: 7;">
+            <p class="atomic_number">106</p>
+            <p class="abbreviation">Sg</p>
+            <p class="full_name">Seaborgium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 7 / 8; grid-row: 7;">
+            <p class="atomic_number">107</p>
+            <p class="abbreviation">Bh</p>
+            <p class="full_name">Bohrium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 8 / 9; grid-row: 7;">
+            <p class="atomic_number">108</p>
+            <p class="abbreviation">Hs</p>
+            <p class="full_name">Hassium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 9 / 10; grid-row: 7;">
+            <p class="atomic_number">109</p>
+            <p class="abbreviation">Mt</p>
+            <p class="full_name">Meitnerium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 10 / 11; grid-row: 7;">
+            <p class="atomic_number">110</p>
+            <p class="abbreviation">Ds</p>
+            <p class="full_name">Darmstadtium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 11 / 12; grid-row: 7;">
+            <p class="atomic_number">111</p>
+            <p class="abbreviation">Rg</p>
+            <p class="full_name">Roentgenium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 12 / 13; grid-row: 7;">
+            <p class="atomic_number">112</p>
+            <p class="abbreviation">Cn</p>
+            <p class="full_name">Copernicium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 13 / 14; grid-row: 7;">
+            <p class="atomic_number">113</p>
+            <p class="abbreviation">Nh</p>
+            <p class="full_name">Nihonium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 14 / 15; grid-row: 7;">
+            <p class="atomic_number">114</p>
+            <p class="abbreviation">Fl</p>
+            <p class="full_name">Flerovium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 15 / 16; grid-row: 7;">
+            <p class="atomic_number">115</p>
+            <p class="abbreviation">Mc</p>
+            <p class="full_name">Moscovium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 16 / 17; grid-row: 7;">
+            <p class="atomic_number">116</p>
+            <p class="abbreviation">Lv</p>
+            <p class="full_name">Livermorium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 17 / 18; grid-row: 7;">
+            <p class="atomic_number">117</p>
+            <p class="abbreviation">Ts</p>
+            <p class="full_name">Tennessine</p>
+          </div>
+          
+          <div class="element" style="grid-column: 18 / 19; grid-row: 7;">
+            <p class="atomic_number">118</p>
+            <p class="abbreviation">Og</p>
+            <p class="full_name">Oganesson</p>
+          </div>
+          <!--Row 8 of table -->
+          <div class="element" style="grid-column: 3 / 4; grid-row: 8;">
+            <p class="atomic_number">57</p>
+            <p class="abbreviation">La</p>
+            <p class="full_name">Lanthanum</p>
+          </div>
+          
+          <div class="element" style="grid-column: 4 / 5; grid-row: 8;">
+            <p class="atomic_number">58</p>
+            <p class="abbreviation">Ce</p>
+            <p class="full_name">Cerium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 5 / 6; grid-row: 8;">
+            <p class="atomic_number">59</p>
+            <p class="abbreviation">Pr</p>
+            <p class="full_name">Praseodymium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 6 / 7; grid-row: 8;">
+            <p class="atomic_number">60</p>
+            <p class="abbreviation">Nd</p>
+            <p class="full_name">Neodymium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 7 / 8; grid-row: 8;">
+            <p class="atomic_number">61</p>
+            <p class="abbreviation">Pm</p>
+            <p class="full_name">Promethium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 8 / 9; grid-row: 8;">
+            <p class="atomic_number">62</p>
+            <p class="abbreviation">Sm</p>
+            <p class="full_name">Samarium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 9 / 10; grid-row: 8;">
+            <p class="atomic_number">63</p>
+            <p class="abbreviation">Eu</p>
+            <p class="full_name">Europium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 10 / 11; grid-row: 8;">
+            <p class="atomic_number">64</p>
+            <p class="abbreviation">Gd</p>
+            <p class="full_name">Gadolinium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 11 / 12; grid-row: 8;">
+            <p class="atomic_number">65</p>
+            <p class="abbreviation">Tb</p>
+            <p class="full_name">Terbium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 12 / 13; grid-row: 8;">
+            <p class="atomic_number">66</p>
+            <p class="abbreviation">Dy</p>
+            <p class="full_name">Dysprosium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 13 / 14; grid-row: 8;">
+            <p class="atomic_number">67</p>
+            <p class="abbreviation">Ho</p>
+            <p class="full_name">Holmium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 14 / 15; grid-row: 8;">
+            <p class="atomic_number">68</p>
+            <p class="abbreviation">Er</p>
+            <p class="full_name">Erbium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 15 / 16; grid-row: 8;">
+            <p class="atomic_number">69</p>
+            <p class="abbreviation">Tm</p>
+            <p class="full_name">Thulium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 16 / 17; grid-row: 8;">
+            <p class="atomic_number">70</p>
+            <p class="abbreviation">Yb</p>
+            <p class="full_name">Ytterbium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 17 / 18; grid-row: 8;">
+            <p class="atomic_number">71</p>
+            <p class="abbreviation">Lu</p>
+            <p class="full_name">Lutetium</p>
+          </div>
+          <!--Row 9 of table -->
+          <div class="element" style="grid-column: 3 / 4; grid-row: 9;">
+            <p class="atomic_number">89</p>
+            <p class="abbreviation">Ac</p>
+            <p class="full_name">Actinium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 4 / 5; grid-row: 9;">
+            <p class="atomic_number">90</p>
+            <p class="abbreviation">Th</p>
+            <p class="full_name">Thorium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 5 / 6; grid-row: 9;">
+            <p class="atomic_number">91</p>
+            <p class="abbreviation">Pa</p>
+            <p class="full_name">Protactinium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 6 / 7; grid-row: 9;">
+            <p class="atomic_number">92</p>
+            <p class="abbreviation">U</p>
+            <p class="full_name">Uranium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 7 / 8; grid-row: 9;">
+            <p class="atomic_number">93</p>
+            <p class="abbreviation">Np</p>
+            <p class="full_name">Neptunium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 8 / 9; grid-row: 9;">
+            <p class="atomic_number">94</p>
+            <p class="abbreviation">Pu</p>
+            <p class="full_name">Plutonium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 9 / 10; grid-row: 9;">
+            <p class="atomic_number">95</p>
+            <p class="abbreviation">Am</p>
+            <p class="full_name">Americium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 10 / 11; grid-row: 9;">
+            <p class="atomic_number">96</p>
+            <p class="abbreviation">Cm</p>
+            <p class="full_name">Curium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 11 / 12; grid-row: 9;">
+            <p class="atomic_number">97</p>
+            <p class="abbreviation">Bk</p>
+            <p class="full_name">Berkelium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 12 / 13; grid-row: 9;">
+            <p class="atomic_number">98</p>
+            <p class="abbreviation">Cf</p>
+            <p class="full_name">Californium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 13 / 14; grid-row: 9;">
+            <p class="atomic_number">99</p>
+            <p class="abbreviation">Es</p>
+            <p class="full_name">Einsteinium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 14 / 15; grid-row: 9;">
+            <p class="atomic_number">100</p>
+            <p class="abbreviation">Fm</p>
+            <p class="full_name">Fermium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 15 / 16; grid-row: 9;">
+            <p class="atomic_number">101</p>
+            <p class="abbreviation">Md</p>
+            <p class="full_name">Mendelevium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 16 / 17; grid-row: 9;">
+            <p class="atomic_number">102</p>
+            <p class="abbreviation">No</p>
+            <p class="full_name">Nobelium</p>
+          </div>
+          
+          <div class="element" style="grid-column: 17 / 18; grid-row: 9;">
+            <p class="atomic_number">103</p>
+            <p class="abbreviation">Lr</p>
+            <p class="full_name">Lawrencium</p>
+          </div>
+          
+    </section>
+
+  </body> 
+</html> 
+
